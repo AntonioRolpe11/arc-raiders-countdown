@@ -1,11 +1,46 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Countdown from '../components/countdown.jsx';
+import '../styles/global.css';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const labels = { days: 'Days', hours: 'Hours', minutes: 'Mins', seconds: 'Secs' };
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="ARC Raiders Wipe Countdown">
+  <main class="max-w-5xl mx-auto px-4 py-10 sm:py-14">
+    <div class="text-center mb-10 sm:mb-14">
+      <p class="text-xs uppercase tracking-[0.35em] text-cyan-200/80 mb-3">ARC Raiders // Wipe</p>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white drop-shadow-[0_0_24px_rgba(0,255,255,0.3)]">
+        Countdown to Reset
+      </h1>
+      <p class="text-sm text-zinc-300/80 mt-3 max-w-2xl mx-auto">
+        Live sync, DST aware. Stay ready for the next drop.
+      </p>
+    </div>
+
+    <section class="mb-10 sm:mb-14">
+      <Countdown client:load textLabels={labels} />
+    </section>
+
+    <section class="grid gap-6 md:grid-cols-3">
+      <div class="md:col-span-2 bg-black/65 border border-cyan-500/15 rounded-2xl p-6 backdrop-blur-md shadow-[0_0_28px_rgba(0,255,255,0.12)]">
+        <h2 class="text-2xl font-bold text-white mb-3 drop-shadow-[0_0_16px_rgba(0,255,255,0.2)]">
+          When is the next ARC Raiders Wipe?
+        </h2>
+        <p class="text-zinc-300 leading-relaxed">
+          The next seasonal reset is expected to bring major changes to the economy, loot tables, and faction control.
+          Squad up, clear your stash, and prepare for a hard push when the wipe hits.
+        </p>
+      </div>
+
+      <div class="bg-black/65 border border-amber-400/20 rounded-2xl p-6 backdrop-blur-md shadow-[0_0_22px_rgba(255,176,0,0.18)]">
+        <h3 class="text-xl font-semibold text-amber-200 mb-2">Quick Prep</h3>
+        <ul class="space-y-2 text-sm text-zinc-200">
+          <li>• Pin your squad schedule</li>
+          <li>• Sort builds & presets</li>
+          <li>• Track patch notes</li>
+        </ul>
+      </div>
+    </section>
+  </main>
 </Layout>

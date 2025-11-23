@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #e5e7eb;
+}
+
+body {
+  background-color: #050505;
+}
+
+a {
+  color: #7dff3f;
+}
